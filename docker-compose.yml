@@ -1,0 +1,12 @@
+services:
+  uptime:
+    build: .
+    container_name: uptime
+    restart: always
+    volumes:
+      - ./data:/data
+    environment:
+      - UPTIME_LOG_PATH=/data/httpbin.ndjson
+      - UPTIME_INTERVAL_SECONDS=60
+      - UPTIME_TIMEOUT_SECONDS=10
+    command: ["httpbin", "run"]
